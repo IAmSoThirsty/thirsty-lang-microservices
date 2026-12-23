@@ -1,0 +1,388 @@
+[
+  {
+    "schema": "FLS-1",
+    "id": "TL-MICROSERVICES-0001",
+    "repository": "IAmSoThirsty/thirsty-lang-microservices",
+    "owner": "Thirsty",
+    "title": "Live service topology",
+    "contract": "Five loopback subprocesses run actual identity, inventory, checkout, synthetic payment and local inbox.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "docs",
+        "ref": "b81da367941a8b668cfc60bc868c8f463ff01e5e",
+        "locator": "README.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.MICRO.CHECKOUT",
+        "expected": "All processes report health; one order completes across all.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/tag-linux.txt",
+      "evidence/installed-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-MICROSERVICES-0002",
+    "repository": "IAmSoThirsty/thirsty-lang-microservices",
+    "owner": "Thirsty",
+    "title": "Idempotent local commerce effects",
+    "contract": "Exact order identity binds retries to previously committed inventory, payment and local notification effects.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "docs",
+        "ref": "b81da367941a8b668cfc60bc868c8f463ff01e5e",
+        "locator": "README.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.MICRO.DEDUP",
+        "expected": "Duplicate request replays response and a changed order with same key refuses.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/tag-linux.txt",
+      "evidence/installed-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-MICROSERVICES-0003",
+    "repository": "IAmSoThirsty/thirsty-lang-microservices",
+    "owner": "Thirsty",
+    "title": "Governed request and role decisions",
+    "contract": "Native per-service decision gates calls and effects; invalid order and wrong authority refuse.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "docs",
+        "ref": "b81da367941a8b668cfc60bc868c8f463ff01e5e",
+        "locator": "README.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.MICRO.DENIAL",
+        "expected": "Denied orders have no simulated downstream effects.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/tag-linux.txt",
+      "evidence/installed-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-MICROSERVICES-0004",
+    "repository": "IAmSoThirsty/thirsty-lang-microservices",
+    "owner": "Thirsty",
+    "title": "Recovery and local rolling restart",
+    "contract": "Checkout can retry after a dependency process stops and restarts against durable local state.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "docs",
+        "ref": "b81da367941a8b668cfc60bc868c8f463ff01e5e",
+        "locator": "README.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.MICRO.UPSTREAM-RECOVERY",
+        "expected": "Stopping and restarting notification preserves exactly one synthetic settlement.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.MICRO.CHECKOUT-RECOVERY",
+        "expected": "Restart checkout and recover the exact previous result.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/tag-linux.txt",
+      "evidence/installed-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-MICROSERVICES-0005",
+    "repository": "IAmSoThirsty/thirsty-lang-microservices",
+    "owner": "Thirsty",
+    "title": "Health and correlation",
+    "contract": "HTTP health and a validated correlation ID are exercised on the loopback stack.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "docs",
+        "ref": "b81da367941a8b668cfc60bc868c8f463ff01e5e",
+        "locator": "README.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.MICRO.CHECKOUT",
+        "expected": "Client observes health and matching trace header.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/tag-linux.txt",
+      "evidence/installed-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-MICROSERVICES-0006",
+    "repository": "IAmSoThirsty/thirsty-lang-microservices",
+    "owner": "Thirsty",
+    "title": "External observability and registry",
+    "contract": "Formal spanning, aggregation, dynamic discovery and deployment integrations are unimplemented.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "docs",
+        "ref": "b81da367941a8b668cfc60bc868c8f463ff01e5e",
+        "locator": "README.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.MICRO.OPEN",
+        "expected": "Separate verified implementation or a scope decision is required.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "missing-implementation",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-MICROSERVICES-0007",
+    "repository": "IAmSoThirsty/thirsty-lang-microservices",
+    "owner": "Thirsty",
+    "title": "Production identity, payment and notifications",
+    "contract": "Real providers, currencies, remote identity management and full compensation are outside this fixture.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "docs",
+        "ref": "b81da367941a8b668cfc60bc868c8f463ff01e5e",
+        "locator": "README.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.MICRO.OPEN",
+        "expected": "Separate verified implementation or a scope decision is required.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "missing-implementation",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-MICROSERVICES-0008",
+    "repository": "IAmSoThirsty/thirsty-lang-microservices",
+    "owner": "Thirsty",
+    "title": "Container/orchestrator, load balancing and circuit breakers",
+    "contract": "Local process restart is tested; Docker, Kubernetes, Consul, fleet balancing and circuit policies remain open.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "docs",
+        "ref": "b81da367941a8b668cfc60bc868c8f463ff01e5e",
+        "locator": "README.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.MICRO.OPEN",
+        "expected": "Separate verified implementation or a scope decision is required.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "missing-implementation",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  }
+]

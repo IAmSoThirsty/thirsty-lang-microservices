@@ -1,0 +1,16 @@
+module checkout_guard: governed
+import "thirst::json" as json
+
+glass gate(req) {
+    thirsty (not req.authorized) { return "deny" }
+    thirsty (req.op == "identity" or req.op == "read") { return req.op }
+    thirsty (req.quantity < 1 or req.quantity > 5 or req.sku != "notebook") { return "deny" }
+    thirsty (req.op == "checkout" or req.op == "reserve" or req.op == "settle" or req.op == "notify") {
+        return req.op
+    }
+    return "deny"
+}
+
+drink mut wire: String
+sip wire
+pour json.stringify(gate(json.parse(wire)))
